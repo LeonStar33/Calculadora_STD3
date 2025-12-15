@@ -1,0 +1,140 @@
+/* =====================================================
+   FUENTES – STAR TECH
+===================================================== */
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./fonts/Roboto-Medium.ttf') format('truetype');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./fonts/Roboto-Thin.ttf') format('truetype');
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./fonts/Roboto-Black.ttf') format('truetype');
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: 'Technonomicon';
+  src: url('./fonts/Technonomicon.ttf') format('truetype');
+}
+
+/* =====================================================
+   ESTILOS GENERALES
+===================================================== */
+
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 20px;
+  color: #ffffff;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("./STARTECHFONDO.png") no-repeat center center fixed;
+
+  background-size: cover;
+}
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+===================================================== */
+
+.app {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: #161616;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* =====================================================
+   TEXTOS Y TÍTULOS
+===================================================== */
+
+h1 {
+  font-family: 'Technonomicon', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  color: #C6FF00;
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 14px;
+  border-radius: 8px;
+  border: none;
+  background: #222;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row > div {
+  flex: 1;
+}
+
+/* =====================================================
+   RESULTADOS
+===================================================== */
+
+.result {
+  background: #0b0b0b;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.price {
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #C6FF00;
+  text-align: center;
+}
+
+/* =====================================================
+   BOTONES
+===================================================== */
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #C6FF00;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Roboto', sans-serif;
+}

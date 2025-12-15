@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Tech D3signs  Cotizador</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="app">
+  <h1>Star Tech D3signs · Cotizador</h1>
+
+  <label>Gramos de filamento</label>
+  <input id="grams" type="number" placeholder="Ej. 325" />
+
+  <label>Precio por kilo ($)</label>
+  <input id="kilo" type="number" value="600" />
+
+  <div class="row">
+    <div>
+      <label>Horas de impresión</label>
+      <input id="hours" type="number" placeholder="Ej. 8" />
+    </div>
+    <div>
+      <label>Costo por hora ($)</label>
+      <input id="hourCost" type="number" value="20" />
+    </div>
+  </div>
+
+  <label>Extras ($)</label>
+  <input id="extras" type="number" value="0" />
+
+  <label>Margen de ganancia (%)</label>
+  <input id="profit" type="number" value="50" />
+
+  <div class="result">
+    <div class="price" id="finalPrice">$0.00</div>
+  </div>
+
+  <button onclick="calcular()">Calcular cotización</button>
+  <button onclick="copiarTexto()">Copiar cotización</button>
+</div>
+
+<script>
+  function calcular() {
+    const grams = +document.getElementById('grams').value || 0;
+    const kilo = +document.getElementById('kilo').value || 0;
+    const hours = +document.getElementById('hours').value || 0;
+    const hourCost = +document.getElementById('hourCost').value || 0;
+    const extras = +document.getElementById('extras').value || 0;
+    const profit = +document.getElementById('profit').value || 0;
+
+    const material = (grams / 1000) * kilo;
+    const timeCost = hours * hourCost;
+    const base = material + timeCost + extras;
+    const ganancia = base * (profit / 100);
+
+    let total = base + ganancia;
+
+    // Comisión 4% automática
+    total = total * 1.04;
+
+    document.getElementById('finalPrice').innerText = `$${total.toFixed(2)} MXN`;
+  }
+
+  function copiarTexto() {
+    const price = document.getElementById('finalPrice').innerText;
+    const hours = document.getElementById('hours').value || "__";
+
+    const texto = `Hola 👋\n\nTe comparto la cotización para tu modelo en impresión 3D, elaborada con materiales de calidad y cuidando cada detalle del proceso.\n\n🔹 Precio final: ${price}\n🔹 Tiempo estimado de producción: ${hours} horas\n🔹 Colores y acabados personalizables\n🔹 Producción bajo pedido\n\n📦 Realizamos envíos a todo México\n\nSi deseas algún ajuste en diseño, tamaño o color, con gusto lo revisamos.\n\nStar Tech D3signs\nDiseño • Impresión 3D • Personalización`;
+
+    navigator.clipboard.writeText(texto);
+    alert('Cotización copiada 📋');
+  }
+</script>
+
+</body>
+</html>
